@@ -25,8 +25,7 @@ if [[ -e .git ]] && command -v git >/dev/null 2>&1 \
   wait "$!"
 else
   mapfile -d '' -t go_files < <(
-    find . \( -name .git -o -name dist -o -name vendor -o -name node_modules \) -prune \
-      -o -type f -name '*.go' -print0
+    find . -name .git -prune -o -type f -name '*.go' -print0
   )
   wait "$!"
 fi
